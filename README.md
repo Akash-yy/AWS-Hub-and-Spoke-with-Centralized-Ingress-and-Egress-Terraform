@@ -83,7 +83,7 @@ The EC2 instances have no public IP and no SSH ingress. They receive the `Amazon
 terraform destroy
 ```
 
-Do not leave this running just to keep it available. NAT Gateway, Transit Gateway and attachments, ALB, EC2, EBS, Elastic IP, and data processing can incur charges. AWS Free Tier/credits do not necessarily cover all of these charges. Check the current pricing for your account/region before applying.
+Do not leave this running. NAT Gateway, Transit Gateway and attachments, ALB, EC2, EBS, Elastic IP, and data processing can incur charges. AWS Free Tier/credits do not necessarily cover all of these charges. Check the current pricing for your account/region before applying.
 
 ## Cost-conscious design choices
 
@@ -94,7 +94,7 @@ Do not leave this running just to keep it available. NAT Gateway, Transit Gatewa
 
 The single NAT Gateway is a lab cost compromise, not an HA recommendation. A production design should generally use a NAT Gateway per AZ and route each AZ through its local NAT Gateway.
 
-## Important limitations / interview discussion points
+## Important limitations
 
 1. **Single NAT Gateway**: creates an egress single point of failure and may cause cross-AZ charges.
 2. **One EC2 per Spoke**: no Auto Scaling or application-level high availability.
