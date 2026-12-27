@@ -23,7 +23,7 @@ resource "aws_lb" "hub" {
 # The Hub public-subnet route table sends Spoke CIDRs to the Transit Gateway.
 resource "aws_lb_target_group" "spoke1" {
   name        = substr("${var.project_name}-spoke1-tg", 0, 32)
-  port        = 80
+  port        = 8080
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.hub.id
@@ -44,7 +44,7 @@ resource "aws_lb_target_group" "spoke1" {
 
 resource "aws_lb_target_group" "spoke2" {
   name        = substr("${var.project_name}-spoke2-tg", 0, 32)
-  port        = 80
+  port        = 8080
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.hub.id
@@ -66,18 +66,18 @@ resource "aws_lb_target_group" "spoke2" {
 resource "aws_lb_target_group_attachment" "spoke1" {
   target_group_arn = aws_lb_target_group.spoke1.arn
   target_id        = module.spoke1_web.private_ip
-  port             = 80
+  port             = 8080
 }
 
 resource "aws_lb_target_group_attachment" "spoke2" {
   target_group_arn = aws_lb_target_group.spoke2.arn
   target_id        = module.spoke2_web.private_ip
-  port             = 80
+  port             = 8080
 }
 
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.hub.arn
-  port              = 80
+  port              = 8080
   protocol          = "HTTP"
 
   default_action {
