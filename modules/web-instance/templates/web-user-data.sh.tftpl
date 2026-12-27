@@ -1,0 +1,46 @@
+#!/bin/bash
+set -euxo pipefail
+
+# The instance is private. It reaches package repositories and SSM through the Hub NAT Gateway.
+dnf install -y python3
+
+mkdir -p /var/www/html
+cat > /var/www/html/index.html <<'HTML'
+<!doctype html>
+<html>
+  <head><title>${spoke_name}</title></head>
+  <body>
+    <h1>Hello from ${spoke_name}</h1>
+    <p>This EC2 instance is in a private Spoke subnet.</p>
+    <p>Inbound traffic arrives through the centralized Hub ALB and Transit Gateway.</p>
+  </body>
+</html>
+HTML
+
+# The central ALB sends /spoke2/* to the Spoke 2 target group.
+# Keep that path present so the demo responds with HTTP 200 after path-based routing.
+mkdir -p /var/www/html/spoke2
+cp /var/www/html/index.html /var/www/html/spoke2/index.html
+
+chown -R ec2-user:ec2-user /var/www/html
+
+cat > /etc/systemd/system/simple-web.service <<'UNIT'
+[Unit]
+Description=Simple Python HTTP server for the Hub-and-Spoke lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/var/www/html
+ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /var/www/html
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now simple-web.service
