@@ -67,10 +67,10 @@ After apply, Terraform prints `alb_dns_name`.
 
 ```bash
 # Default listener forwards to Spoke 1
-curl -i http://$(terraform output -raw alb_dns_name)/
+curl -i http://$(terraform output -raw alb_dns_name):8080/
 
 # Path rule forwards to Spoke 2
-curl -i http://$(terraform output -raw alb_dns_name)/spoke2/
+curl -i http://$(terraform output -raw alb_dns_name):8080/spoke2/
 ```
 
 Expected response bodies contain `Hello from Spoke 1` and `Hello from Spoke 2`, respectively. If a target is initially unhealthy, wait for the instance user-data script and ALB health checks to finish, then retry.
