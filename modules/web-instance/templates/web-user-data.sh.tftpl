@@ -34,7 +34,7 @@ Wants=network-online.target
 Type=simple
 User=ec2-user
 WorkingDirectory=/var/www/html
-ExecStart=/usr/bin/python3 -m http.server 80 --bind 0.0.0.0 --directory /var/www/html
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0 --directory /var/www/html
 Restart=always
 RestartSec=3
 
@@ -44,3 +44,14 @@ UNIT
 
 systemctl daemon-reload
 systemctl enable --now simple-web.service
+
+### Changes Made
+
+#running Python as ec2-user and asking it to listen on TCP port 80.
+
+#Linux normally restricts ports below 1024 to privileged processes or processes granted CAP_NET_BIND_SERVICE. Your systemd service has not been given that capability. 
+#Linux manual page
+#Consequently, Python will likely fail with:
+#PermissionError: [Errno 13] Permission denied
+#My systemd service will keep restarting, and ALB health checks will fail.
+#My recommended fix: use port 8080
