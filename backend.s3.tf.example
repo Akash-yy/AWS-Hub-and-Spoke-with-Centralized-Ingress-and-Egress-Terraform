@@ -1,0 +1,16 @@
+# Optional: configure this only after creating the S3 bucket.
+# Rename this file to backend.tf, replace the bucket name, then run:
+# terraform init -migrate-state
+#
+# The bucket should have versioning enabled, public access blocked, and encryption enabled.
+# Native S3 lockfile support is used; DynamoDB locking is not required for this example.
+
+terraform {
+  backend "s3" {
+    bucket       = "REPLACE-WITH-YOUR-STATE-BUCKET"
+    key          = "hub-spoke-lab/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
