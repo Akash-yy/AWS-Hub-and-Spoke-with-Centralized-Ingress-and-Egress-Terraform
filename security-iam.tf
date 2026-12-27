@@ -6,16 +6,16 @@ resource "aws_security_group" "alb" {
 
   ingress {
     description = "Demo HTTP ingress"
-    from_port   = 80
-    to_port     = 80
+    from_port   = 8080
+    to_port     = 8080
     protocol    = "tcp"
     cidr_blocks = [var.alb_ingress_cidr]
   }
 
   egress {
     description = "HTTP to private Spoke workloads"
-    from_port   = 80
-    to_port     = 80
+    from_port   = 8080
+    to_port     = 8080
     protocol    = "tcp"
     cidr_blocks = [var.spoke1_vpc_cidr, var.spoke2_vpc_cidr]
   }
@@ -30,8 +30,8 @@ resource "aws_security_group" "spoke1_web" {
 
   ingress {
     description = "HTTP from Hub ALB subnets"
-    from_port   = 80
-    to_port     = 80
+    from_port   = 8080
+    to_port     = 8080
     protocol    = "tcp"
     cidr_blocks = local.hub_public_subnet_cidrs
   }
@@ -54,8 +54,8 @@ resource "aws_security_group" "spoke2_web" {
 
   ingress {
     description = "HTTP from Hub ALB subnets"
-    from_port   = 80
-    to_port     = 80
+    from_port   = 8080
+    to_port     = 8080
     protocol    = "tcp"
     cidr_blocks = local.hub_public_subnet_cidrs
   }
