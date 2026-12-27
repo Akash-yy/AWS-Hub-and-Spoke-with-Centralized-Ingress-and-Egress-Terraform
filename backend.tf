@@ -14,3 +14,6 @@ terraform {
     use_lockfile = true
   }
 }
+
+
+##### Note, I've edited the original details as it's NOT RECOMMENDED to publish S3 backend to Git repo.
