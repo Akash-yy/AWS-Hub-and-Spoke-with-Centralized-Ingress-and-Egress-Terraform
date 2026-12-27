@@ -7,8 +7,8 @@
 
 terraform {
   backend "s3" {
-    bucket       = "REPLACE-WITH-YOUR-STATE-BUCKET"
-    key          = "hub-spoke-lab/terraform.tfstate"
+    bucket       = "aws-terraform-backend"
+    key          = "hub-spoke-arch/terraform.tfstate"
     region       = "ap-south-1"
     encrypt      = true
     use_lockfile = true
